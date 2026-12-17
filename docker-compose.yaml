@@ -41,6 +41,7 @@ x-server: &base_server_setup
 services:
   db:
     image: postgres:17
+    restart: unless-stopped
     environment:
       POSTGRES_DB: nrcs
       POSTGRES_USER: postgres
@@ -50,6 +51,7 @@ services:
 
   web:
     <<: *base_server_setup
+    restart: unless-stopped
     command: ["/code/misc/dev/run_web.sh"]
     environment:
       <<: *base_server_environments
